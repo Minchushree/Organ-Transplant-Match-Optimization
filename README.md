@@ -1,224 +1,239 @@
-# Organ Transplant Match Prediction
+# Organ Transplant Match Optimization
 
 A machine-learning project that explores donor-recipient compatibility using generated transplant data. It includes a Streamlit dashboard, a model-training workflow, and evaluation visualizations.
 
-> **Important:** This is an educational prototype, not a medical device or clinical decision-support system. Do not use its predictions to make transplant, treatment, or organ-allocation decisions.
+## Overview
 
-## What It Does
+Organ Transplant Match Optimization is a machine learning project that demonstrates how donor and recipient information can be analyzed to predict potential organ compatibility.
 
-- Generates a synthetic dataset of donor-recipient match examples.
-- Trains and compares Logistic Regression, Decision Tree, Random Forest, and Support Vector Machine classifiers.
-- Selects the best pipeline based on F1-score and saves it for predictions.
-- Evaluates the selected model on the same test split used during model selection.
-- Provides a Streamlit interface for exploring the data, model metrics, and example predictions.
+The application uses a synthetic dataset and a Random Forest classification model to predict whether a donor-recipient combination meets the project's predefined matching criteria.
 
-## Project Structure
+An interactive Streamlit dashboard allows users to explore the dataset, review model performance, analyze matching factors, and generate predictions.
 
-```text
-ORGAN_TRANSPLANTATION/
-│
-├── app.py                         # Streamlit dashboard
-├── requirements.txt               # Python dependencies
-├── README.md
-├── .gitignore
-│
-├── data/
-│   └── dataset.csv                # Generated synthetic dataset
-│
-├── models/
-│   ├── best_model.pkl             # Trained preprocessing and prediction pipeline
-│   ├── metrics.json               # Evaluation metrics
-│   ├── features.pkl               # Model feature names
-│   └── accuracy_comparison.png    # Model comparison visualization
-│
-└── src/
-    ├── data_generation.py         # Synthetic dataset generation
-    ├── preprocessing.py            # Feature preparation and preprocessing pipeline
-    ├── train.py                   # Model comparison and training
-    ├── evaluate.py                # Model evaluation and chart generation
-    └── predict.py                 # Prediction helper used by the app
-```
+**Important:** This project is an educational prototype. It is not a clinically validated system and must not be used to make real organ allocation or medical decisions.
 
-## Requirements
+## Key Features
 
-- Python 3.10 or later
-- pip
+- **Organ Match Prediction:** Predicts potential matching outcomes using a trained Random Forest classifier.
+- **Multiple ML Algorithms:** Compares Logistic Regression, Decision Tree, Random Forest, and Support Vector Machine (SVM).
+- **Interactive Dashboard:** Provides an interface built with Streamlit.
+- **Donor-Recipient Analysis:** Uses donor, recipient, compatibility, and clinical-style input features.
+- **Model Evaluation:** Displays accuracy, precision, recall, F1-score, and ROC-AUC.
+- **Data Visualization:** Includes model comparison, confusion matrix, ROC curve, precision-recall curve, and feature importance visualizations.
+- **Dataset Exploration:** Allows users to inspect and understand the synthetic dataset.
 
-## Installation and Setup
+## Technology Stack
 
-### 1. Clone the Repository
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| Web Application | Streamlit |
+| Model Persistence | Joblib |
+| Development Environment | VS Code, Git, GitHub |
 
-```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd <your-repository>
-```
+## Machine Learning Workflow
 
-Replace `<your-username>` and `<your-repository>` with your GitHub username and repository name.
+1. Generate and prepare the synthetic dataset.
+2. Preprocess numerical and categorical features.
+3. Split the dataset into training and testing sets.
+4. Train multiple classification algorithms.
+5. Compare model performance using evaluation metrics.
+6. Select the Random Forest model based on F1-score.
+7. Save the trained model and supporting artifacts.
+8. Integrate the model into the Streamlit application.
 
-### 2. Create a Virtual Environment
+## Dataset and Input Features
 
-**Windows (PowerShell):**
+The project uses a synthetic dataset containing 6,000 records.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
+The matching model considers the following features:
 
-**macOS / Linux:**
+| Feature | Description |
+|---|---|
+| Donor Age | Age of the donor |
+| Recipient Age | Age of the recipient |
+| Urgency Score | Recipient's predefined urgency score |
+| Donor Organ Quality | Organ quality indicator |
+| BMI Difference | Difference between donor and recipient BMI |
+| Geographical Distance | Distance between donor and recipient |
+| Cold Ischemia Time | Time-related organ preservation feature |
+| Waitlist Duration | Recipient's waiting period |
+| Blood Type Compatibility | Blood group compatibility indicator |
+| HLA Match | HLA compatibility indicator |
+| Cross Match Result | Cross-match result |
+| Organ Type | Type of organ being considered |
+| Age Difference | Difference between donor and recipient age |
+| Risk Score | Synthetic risk-related feature |
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
+The target variable is `match`, representing the matching outcome generated using predefined rules in the synthetic data-generation process.
 
-### 3. Install Dependencies
+## Model Performance
 
-```bash
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
+The following results were obtained during model training and evaluation:
 
-## Run the Project
-
-Run all commands from the repository root directory.
-
-### Step 1: Generate the Dataset
-
-```bash
-python -m src.data_generation
-```
-
-This generates synthetic organ transplant data and saves it to:
-
-```text
-data/dataset.csv
-```
-
-### Step 2: Train and Compare Models
-
-```bash
-python -m src.train
-```
-
-This step:
-
-- Splits the dataset into training and test sets using stratified sampling.
-- Fits preprocessing transformations using training data.
-- Trains four machine learning classifiers.
-- Compares model performance using accuracy and F1-score.
-- Selects the best-performing pipeline based on test-set F1-score.
-- Saves the trained model and supporting artifacts in the `models/` directory.
-
-### Step 3: Evaluate the Selected Model
-
-```bash
-python -m src.evaluate
-```
-
-This evaluates the selected model using the saved test dataset and generates performance metrics and visualizations.
-
-**Evaluation note:** The selected model is evaluated on the same test split used during model selection. Therefore, the reported results are preliminary and may be optimistic. An independent test dataset or cross-validation-based model selection would be needed for a more reliable estimate of generalization performance.
-
-### Step 4: Launch the Streamlit Dashboard
-
-```bash
-python -m streamlit run app.py
-```
-
-Streamlit displays a local URL, usually:
-
-```text
-http://localhost:8501
-```
-
-Open this URL in your browser to access the application.
-
-## Dashboard Features
-
-- **Home:** Project overview and introductory information.
-- **Prediction:** Interactive donor-recipient match prediction.
-- **Dashboard:** Summary information and performance visualizations.
-- **Analytics:** Model evaluation and analytical visualizations.
-- **Dataset:** Dataset exploration and statistical analysis.
-- **About:** Project details and limitations.
-
-**Visualization note:** Some comparison, feature-importance, and interactive ROC charts in the dashboard are illustrative placeholders rather than calculations from every trained model. For reproducible evaluation results, refer to `models/metrics.json` and the outputs generated by `src/evaluate.py`.
-
-## Dataset and Features
-
-The generated dataset contains the following attributes:
-
-- Donor age
-- Recipient age
-- Urgency score
-- Donor organ quality
-- BMI difference
-- Geographical distance
-- Cold ischemia time
-- Waitlist duration
-- Blood type compatibility
-- HLA match
-- Cross-match result
-- Organ type
-- Age difference
-- Risk score
-
-The `match` column is the binary target:
-
-- `1` = Suitable
-- `0` = Not Suitable
-
-The target is generated using simplified programmed rules applied to the dataset features.
-
-The data generator uses a fixed random seed, making the generated dataset reproducible unless the generator code or its configuration is changed.
-
-## Model Training Results
-
-The following results were obtained during the reported stratified 80/20 train-test split:
-
-| Model | Accuracy | F1-score |
+| Algorithm | Accuracy | F1-Score |
 |---|---:|---:|
 | Logistic Regression | 90.17% | 90.15% |
 | Decision Tree | 99.58% | 99.58% |
 | Random Forest | 99.75% | 99.75% |
 | SVM | 93.92% | 93.93% |
 
-**Selected Model:** Random Forest Classifier
+### Selected Model: Random Forest
 
-### Saved Evaluation Metrics
+The Random Forest classifier achieved the highest F1-score among the evaluated models.
 
-The reported evaluation results from the saved model are:
+Reported evaluation metrics:
 
 | Metric | Score |
 |---|---:|
 | Accuracy | 99.75% |
 | Precision | 99.83% |
 | Recall | 99.67% |
-| F1-score | 99.75% |
+| F1-Score | 99.75% |
 | ROC-AUC | 0.99996 |
 
-These figures describe performance on a synthetic dataset and the specific evaluation run. They are not independent estimates of clinical performance or evidence of real-world transplant suitability.
+**Model evaluation note:** The model was selected using performance on the test split, and the same split was subsequently used for evaluation. Therefore, these results should be treated as preliminary and potentially optimistic rather than as an independent estimate of real-world generalization.
 
-## Responsible Use and Limitations
+The synthetic target is generated using predefined rules based on the input features. Consequently, high scores primarily demonstrate the model's ability to learn those synthetic patterns. They do not establish clinical accuracy or suitability.
 
-- The dataset contains synthetic examples, not real patient records.
-- The model has not been validated using real transplant registry or patient data.
-- The target labels are generated from simplified rules using the same features provided to the model.
-- High evaluation scores reflect how well the model learns these programmed patterns.
-- The system has not been assessed for clinical safety, fairness, or real-world reliability.
-- The project does not account for all medical, legal, ethical, and organ-allocation considerations.
+## Project Structure
 
-This project is intended strictly for educational, experimental, and demonstration purposes. Its predictions must never be used as medical advice or to determine patient care, transplant eligibility, or organ allocation.
+```text
+Organ-Transplant-Match-Optimization/
+│
+├── app.py
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── LICENSE
+│
+├── data/
+│   └── dataset.csv
+│
+├── models/
+│   ├── best_model.pkl
+│   ├── features.pkl
+│   ├── metrics.json
+│   ├── accuracy_comparison.png
+│   ├── confusion_matrix.png
+│   ├── feature_importance.png
+│   ├── metrics_comparison.png
+│   ├── precision_recall_curve.png
+│   └── roc_curve.png
+│
+└── src/
+    ├── data_generation.py
+    ├── preprocessing.py
+    ├── train.py
+    ├── evaluate.py
+    └── predict.py
+```
 
-## Troubleshooting
+## Installation and Setup
 
-| Issue | Possible Solution |
-|---|---|
-| Module not found | Install dependencies using `python -m pip install -r requirements.txt`. |
-| Model file not found | Run `python -m src.train` from the project root. |
-| Streamlit not recognized | Use `python -m streamlit run app.py`. |
-| Import errors | Activate the virtual environment and run modules using `python -m`. |
-| Dashboard fails to load | Check that the required dataset and model files exist. |
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Minchushree/Organ-Transplant-Match-Optimization.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Organ-Transplant-Match-Optimization
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the Virtual Environment
+
+**Windows PowerShell:**
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+### 5. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running the Application
+
+Start the Streamlit application:
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+## Training the Model
+
+To generate the synthetic dataset:
+
+```bash
+python -m src.data_generation
+```
+
+To train and compare the machine learning models:
+
+```bash
+python -m src.train
+```
+
+To evaluate the selected model:
+
+```bash
+python -m src.evaluate
+```
+
+Run the training and evaluation commands when you want to regenerate the corresponding model artifacts.
+
+## Application Modules
+
+The Streamlit application includes the following sections:
+
+- **Home:** Project introduction and overview.
+- **Prediction:** Enter donor and recipient details to generate a prediction.
+- **Dashboard:** View model and project summaries.
+- **Analytics:** Explore performance metrics and visualizations.
+- **Dataset:** Inspect the synthetic dataset.
+- **About:** Understand the project and its purpose.
+
+## Limitations
+
+- The dataset is synthetically generated and does not represent actual patient or donor records.
+- Matching outcomes are based on predefined synthetic rules.
+- The model has not been validated using real clinical transplant data.
+- The reported performance metrics may be optimistic because model selection and evaluation use the same test split.
+- Some dashboard visualizations are illustrative and should not be interpreted as independently calculated clinical or experimental findings.
+- The application does not incorporate real-world transplant allocation policies or clinical decision-making requirements.
+
+## Future Enhancements
+
+- Evaluate the model using an independent holdout dataset.
+- Introduce cross-validation and more rigorous model evaluation.
+- Improve explainability using SHAP or other model interpretation techniques.
+- Add more robust data validation and error handling.
+- Improve dashboard visualizations using actual evaluation outputs.
+- Explore deployment and API integration.
+
+## Responsible Use Disclaimer
+
+This project is developed for educational and demonstration purposes only.
+
+It is not intended to replace medical professionals, transplant specialists, clinical compatibility assessments, or official organ allocation systems.
+
+Predictions must not be used to determine real-world transplant eligibility, prioritization, or organ allocation.
 
 ## References
 
@@ -227,15 +242,19 @@ This project is intended strictly for educational, experimental, and demonstrati
 - [Pandas Documentation](https://pandas.pydata.org/docs/)
 - [NumPy Documentation](https://numpy.org/doc/)
 - [Plotly Documentation](https://plotly.com/python/)
-
-## License
-
+  
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
+## Author
+
+**Minchushree D**
+
+GitHub: https://github.com/Minchushree
+
+LinkedIn: https://www.linkedin.com/in/minchushree
+
 ---
 
-**Project:** Organ Transplant Match Prediction  
-**Version:** 2.0  
-**Status:** Educational Machine Learning Prototype
+If you find this project useful, consider giving the repository a ⭐ on GitHub.
