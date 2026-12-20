@@ -1,0 +1,30 @@
+# Python virtual environments
+venv/
+venv_new/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# IDE files
+.vscode/
+.idea/
+
+# Test and cache files
+.pytest_cache/
+*.egg-info/
+
+# Evaluation data
+models/test_data.pkl
+
+# Operating system files
+.DS_Store
+Thumbs.db

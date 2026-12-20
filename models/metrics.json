@@ -1,0 +1,13 @@
+{
+    "accuracy": 0.9975,
+    "precision": 0.998330550918197,
+    "recall": 0.9966666666666667,
+    "f1_score": 0.9974979149291076,
+    "roc_auc": 0.9999625,
+    "true_negatives": 599,
+    "false_positives": 1,
+    "false_negatives": 2,
+    "true_positives": 598,
+    "total_samples": 1200,
+    "evaluation_type": "unseen_test_set"
+}
